@@ -65,10 +65,10 @@ class AlarmService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        val taskId = intent.getStringExtra(AlarmScheduler.EXTRA_TASK_ID) ?: ""
-        val at = intent.getLongExtra(AlarmScheduler.EXTRA_AT, 0L)
-        val isPre = intent.getBooleanExtra(AlarmScheduler.EXTRA_IS_PRE, false)
-        val preMin = intent.getIntExtra(AlarmScheduler.EXTRA_PRE_MIN, 0)
+        val taskId = intent?.getStringExtra(AlarmScheduler.EXTRA_TASK_ID) ?: ""
+val at = intent?.getLongExtra(AlarmScheduler.EXTRA_AT, 0L) ?: 0L
+val isPre = intent?.getBooleanExtra(AlarmScheduler.EXTRA_IS_PRE, false) ?: false
+val preMin = intent?.getIntExtra(AlarmScheduler.EXTRA_PRE_MIN, 0) ?: 0, 0)
 
         currentTitle = title
         currentPhrase = TtsHelper.phraseFor(title, isPre, preMin)

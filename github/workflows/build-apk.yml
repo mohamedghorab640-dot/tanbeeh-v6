@@ -1,0 +1,35 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build debug APK (Tanbeeh v6)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the project files
+        uses: actions/checkout@v4
+
+      - name: Install JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build the debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload the APK so it can be downloaded
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
